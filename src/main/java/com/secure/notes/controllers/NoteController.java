@@ -1,7 +1,7 @@
-package com.secure.notes.controller;
+package com.secure.notes.controllers;
 
-import com.secure.notes.model.Note;
-import com.secure.notes.service.NoteService;
+import com.secure.notes.models.Note;
+import com.secure.notes.services.NoteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
