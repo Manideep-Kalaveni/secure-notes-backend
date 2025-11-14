@@ -8,6 +8,7 @@ import com.secure.notes.repositories.RoleRepository;
 import com.secure.notes.repositories.UserRepository;
 import com.secure.notes.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class UserServiceImpl implements UserService {
     @Autowired
     RoleRepository roleRepository;
 
+    @Secured("ROLE_ADMIN")
     @Override
     public void updateUserRole(Long userId, String roleName) {
         User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
@@ -31,13 +33,13 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
     }
 
-
+    @Secured("ROLE_ADMIN")
     @Override
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
-
+    @Secured("ROLE_ADMIN")
     @Override
     public UserDTO getUserById(Long id) {
 //        return userRepository.findById(id).orElseThrow();
